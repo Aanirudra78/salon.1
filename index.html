@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Glow Studio Salon - Premier bridal makeup and beauty services in Indore. Expert makeup artists, 10+ years experience, 500+ satisfied brides.">
+    <meta name="keywords" content="bridal makeup Indore, salon Indore, wedding makeup, beauty services, party makeup">
+    <meta property="og:title" content="Glow Studio Salon - Bridal Makeup Experts">
+    <meta property="og:description" content="Transform your special day with our expert bridal makeup services">
+    <meta property="og:image" content="URL_TO_PREVIEW_IMAGE">
+    <title>Glow Studio Salon - Bridal Makeup & Beauty Services</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS (Animate On Scroll) CDN -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C9A961',
+                        'primary-dark': '#A68B5B',
+                        secondary: '#8B4789',
+                        'secondary-dark': '#6B2E68',
+                        accent: '#E8B4B8',
+                        'neutral-dark': '#2C2C2C',
+                        'neutral-light': '#F9F7F4',
+                        'text-primary': '#2C2C2C',
+                        'text-secondary': '#6B6B6B',
+                    },
+                    fontFamily: {
+                        'playfair': ['"Playfair Display"', 'serif'],
+                        'poppins': ['"Poppins"', 'sans-serif'],
+                        'cormorant': ['"Cormorant Garamond"', 'serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --primary: #C9A961;
+            --primary-dark: #A68B5B;
+            --secondary: #8B4789;
+            --secondary-dark: #6B2E68;
+            --accent: #E8B4B8;
+            --neutral-dark: #2C2C2C;
+            --neutral-light: #F9F7F4;
+            --text-primary: #2C2C2C;
+            --text-secondary: #6B6B6B;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-primary);
+        }
+        
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .font-cormorant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        /* Glassmorphism effect */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        
+        /* Gold gradient border */
+        .gold-border {
+            border: 1px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+        }
+        
+        /* Pulse animation */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .animate-pulse-custom {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Shimmer animation for bridal card */
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+        
+        .shimmer-effect {
+            background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.3), transparent);
+            background-size: 1000px 100%;
+            animation: shimmer 3s infinite;
+        }
+        
+        /* Floating animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--neutral-light);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        /* Gallery hover effect */
+        .gallery-item {
+            filter: grayscale(100%);
+            transition: all 400ms ease;
+        }
+        
+        .gallery-item:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+        }
+        
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+        
+        /* Floating decorative elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .float-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            top: 10%;
+            left: 5%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .float-2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent), var(--primary));
+            top: 60%;
+            right: 10%;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+        
+        .float-3 {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            bottom: 20%;
+            left: 15%;
+            animation: float 12s ease-in-out infinite;
+        }
+        
+        /* Decorative gradient overlays */
+        .gradient-overlay {
+            background: linear-gradient(180deg, 
+                rgba(201, 169, 97, 0.05) 0%, 
+                rgba(255, 255, 255, 0) 50%,
+                rgba(139, 71, 137, 0.05) 100%);
+        }
+        
+        /* Enhanced glassmorphism */
+        .glass-card-enhanced {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Decorative divider */
+        .decorative-divider {
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--primary), 
+                var(--secondary), 
+                var(--primary), 
+                transparent);
+            margin: 4rem 0;
+            border-radius: 2px;
+        }
+        
+        /* Enhanced card hover */
+        .card-enhanced {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-enhanced:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.15),
+                0 0 0 1px rgba(201, 169, 97, 0.3);
+        }
+        
+        /* Text gradient enhancement */
+        .text-gradient-enhanced {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--primary) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer-text 3s linear infinite;
+        }
+        
+        @keyframes shimmer-text {
+            to {
+                background-position: 200% center;
+            }
+        }
+        
+        /* Button glow effect */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+        
+        /* Section background patterns */
+        .pattern-dots {
+            background-image: radial-gradient(circle, var(--primary) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.03;
+        }
+        
+        /* Enhanced footer */
+        .footer-enhanced {
+            background: linear-gradient(135deg, var(--secondary-dark) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer-enhanced::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+        
+        /* Smooth reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-neutral-light">
+    
+    <!-- Header / Branding -->
+    <header id="header" class="fixed top-6 left-6 z-40 transition-opacity duration-300">
+        <h1 class="font-cormorant text-4xl md:text-5xl font-bold text-neutral-dark tracking-wide">Glow Studio Salon</h1>
+    </header>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-white/70 backdrop-blur-xl rounded-full shadow-2xl transition-all duration-300 border border-white/30">
+        <div class="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="flex justify-center items-center h-16">
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition">Home</a>
+                    <a href="#about" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition">About</a>
+                    <a href="#services" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition">Services</a>
+                    <a href="#bridal" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition">Bridal</a>
+                    <a href="#gallery" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition">Gallery</a>
+                    <a href="#reviews" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition">Reviews</a>
+                    <a href="#contact" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition">Contact</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2" aria-label="Toggle menu">
+                    <i data-lucide="menu" class="w-6 h-6 text-neutral-dark"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden absolute bottom-full left-0 right-0 mb-2 bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl p-4 border border-white/30">
+                <div class="flex flex-col space-y-3">
+                    <a href="#hero" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition py-2">Home</a>
+                    <a href="#about" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition py-2">About</a>
+                    <a href="#services" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition py-2">Services</a>
+                    <a href="#bridal" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition py-2">Bridal</a>
+                    <a href="#gallery" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition py-2">Gallery</a>
+                    <a href="#reviews" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition py-2">Reviews</a>
+                    <a href="#contact" class="font-cormorant text-lg font-semibold text-neutral-dark hover:text-primary transition py-2">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-secondary/90 to-primary/90 z-0">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" 
+                 alt="Glow Studio Salon Background" 
+                 class="w-full h-full object-cover mix-blend-overlay opacity-50">
+        </div>
+        
+        <!-- Floating decorative elements -->
+        <div class="floating-element float-1"></div>
+        <div class="floating-element float-2"></div>
+        <div class="floating-element float-3"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <h1 class="font-playfair text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight" 
+                data-aos="fade-up">
+                Glow Studio Salon
+            </h1>
+            
+            <p class="font-cormorant text-2xl md:text-3xl lg:text-4xl italic text-white/95 mb-6" 
+               data-aos="fade-up" data-aos-delay="200">
+                Where Beauty Meets Elegance
+            </p>
+            
+            <p class="font-poppins text-lg md:text-xl text-white/90 mb-10 max-w-2xl mx-auto leading-relaxed" 
+               data-aos="fade-up" data-aos-delay="300">
+                Premium bridal makeup and beauty services for your special moments
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center" data-aos="fade-up" data-aos-delay="400">
+                <!-- EDIT: WhatsApp number in button href -->
+                <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20a%20service%20at%20Glow%20Studio%20Salon" 
+                   class="btn-glow inline-flex items-center justify-center gap-2 bg-gradient-to-r from-primary to-primary-dark text-secondary-dark font-bold px-10 py-4 rounded-full shadow-2xl hover:scale-105 transition-transform duration-300"
+                   aria-label="Book on WhatsApp">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    Book on WhatsApp
+                </a>
+                
+                <!-- EDIT: Phone number in button href -->
+                <a href="tel:+919876543210" 
+                   class="btn-glow inline-flex items-center justify-center gap-2 bg-gradient-to-r from-secondary to-secondary-dark text-white font-bold px-10 py-4 rounded-full shadow-2xl hover:scale-105 transition-transform duration-300"
+                   aria-label="Call Now">
+                    <i data-lucide="phone" class="w-5 h-5"></i>
+                    Call Now
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-8 h-12 border-2 border-white/50 rounded-full flex justify-center pt-2">
+                <div class="w-1.5 h-3 bg-white/70 rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 md:py-28 lg:py-32 bg-gradient-to-b from-white to-neutral-light relative overflow-hidden">
+        <div class="pattern-dots absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Left Column -->
+                <div data-aos="fade-right">
+                    <div class="w-20 h-1 bg-gradient-to-r from-primary to-secondary mb-8 rounded-full"></div>
+                    <h2 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-enhanced mb-6">
+                        About Glow Studio
+                    </h2>
+                    <div class="w-32 h-1 bg-gradient-to-r from-secondary to-primary mb-8 rounded-full"></div>
+                    
+                    <p class="font-poppins text-lg text-text-secondary mb-6 leading-relaxed">
+                        With over 10 years of experience in the beauty industry, Glow Studio Salon has been transforming 
+                        brides and beautifying clients with our expert makeup artistry and personalized services.
+                    </p>
+                    
+                    <p class="font-poppins text-lg text-text-secondary mb-8 leading-relaxed">
+                        We specialize in bridal makeup, party looks, and complete beauty transformations. Our team of 
+                        skilled makeup artists is dedicated to making you look and feel your absolute best for every occasion.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <!-- EDIT: Update experience years and bride count -->
+                        <span class="card-enhanced inline-flex items-center gap-3 bg-gradient-to-r from-primary/20 to-primary/10 text-primary-dark px-6 py-3 rounded-full font-semibold border border-primary/30">
+                            <i data-lucide="calendar" class="w-6 h-6"></i>
+                            10+ Years Experience
+                        </span>
+                        <span class="card-enhanced inline-flex items-center gap-3 bg-gradient-to-r from-secondary/20 to-secondary/10 text-secondary px-6 py-3 rounded-full font-semibold border border-secondary/30">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                            500+ Happy Brides
+                        </span>
+                        <span class="card-enhanced inline-flex items-center gap-3 bg-gradient-to-r from-primary/20 to-primary/10 text-primary-dark px-6 py-3 rounded-full font-semibold border border-primary/30">
+                            <i data-lucide="star" class="w-6 h-6"></i>
+                            4.9★ Rating
+                        </span>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div data-aos="fade-left">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-3xl opacity-20 blur-xl"></div>
+                        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                             alt="Glow Studio Salon Interior" 
+                             class="relative rounded-3xl shadow-2xl w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section id="services" class="py-20 md:py-28 lg:py-32 bg-gradient-to-b from-neutral-light to-white relative overflow-hidden">
+        <div class="pattern-dots absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-enhanced mb-6">
+                    Our Services
+                </h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-secondary to-primary mx-auto mb-6 rounded-full"></div>
+                <p class="font-poppins text-lg text-text-secondary max-w-2xl mx-auto">
+                    Premium beauty services tailored to enhance your natural beauty
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service Card 1 -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl p-8 shadow-xl" 
+                     data-aos="zoom-in" data-aos-delay="0">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i data-lucide="scissors" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-secondary mb-3">Haircut & Styling</h3>
+                    <p class="font-poppins text-text-secondary text-sm mb-5 leading-relaxed">Expert cuts and modern styles</p>
+                    <p class="font-playfair text-2xl font-bold text-primary mb-6">₹800-1500</p>
+                    <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20Haircut%20%26%20Styling" 
+                       class="btn-glow inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-3 rounded-full shadow-lg hover:shadow-xl transition-all">
+                        Book Now
+                    </a>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl p-8 shadow-xl" 
+                     data-aos="zoom-in" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-secondary mb-3">Facial & Cleanup</h3>
+                    <p class="font-poppins text-text-secondary text-sm mb-5 leading-relaxed">Rejuvenating skin treatments</p>
+                    <p class="font-playfair text-2xl font-bold text-primary mb-6">₹1200-2500</p>
+                    <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20Facial%20%26%20Cleanup" 
+                       class="btn-glow inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-3 rounded-full shadow-lg hover:shadow-xl transition-all">
+                        Book Now
+                    </a>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl p-8 shadow-xl" 
+                     data-aos="zoom-in" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg">
+                        <i data-lucide="palette" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-secondary mb-3">Party Makeup</h3>
+                    <p class="font-poppins text-text-secondary text-sm mb-5 leading-relaxed">Glamorous looks for events</p>
+                    <p class="font-playfair text-2xl font-bold text-primary mb-6">₹3000-5000</p>
+                    <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20Party%20Makeup" 
+                       class="btn-glow inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-3 rounded-full shadow-lg hover:shadow-xl transition-all">
+                        Book Now
+                    </a>
+                </div>
+                
+                <!-- Service Card 4 - Bridal (Highlighted) -->
+                <div class="card-enhanced lg:col-span-1 glass-card-enhanced rounded-3xl p-8 shadow-xl relative border-2 border-gradient-to-r from-primary to-secondary overflow-hidden" 
+                     data-aos="zoom-in" data-aos-delay="300">
+                    <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10"></div>
+                    <div class="absolute top-0 right-0 bg-gradient-to-r from-secondary to-secondary-dark text-white text-sm font-bold px-4 py-2 rounded-bl-2xl shadow-lg">
+                        ⭐ Most Popular
+                    </div>
+                    <div class="w-16 h-16 bg-gradient-to-br from-secondary to-secondary-dark rounded-2xl flex items-center justify-center mb-6 shadow-lg relative z-10">
+                        <i data-lucide="crown" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="font-playfair text-2xl font-bold text-secondary mb-3 relative z-10">Bridal Makeup</h3>
+                    <p class="font-poppins text-text-secondary text-sm mb-5 leading-relaxed relative z-10">Complete bridal transformation</p>
+                    <p class="font-playfair text-2xl font-bold text-primary mb-6 relative z-10">₹15,000-30,000</p>
+                    <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20Bridal%20Makeup" 
+                       class="btn-glow inline-flex items-center justify-center gap-2 w-full bg-gradient-to-r from-secondary to-secondary-dark text-white font-semibold py-3 rounded-full shadow-lg hover:shadow-xl transition-all relative z-10">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+            
+            <!-- EDIT: Update service prices -->
+            <!-- EDIT: Add/remove services as needed -->
+        </div>
+    </section>
+    
+    <!-- Decorative Divider -->
+    <div class="decorative-divider"></div>
+    
+    <!-- Bridal Packages Section -->
+    <section id="bridal" class="py-20 md:py-28 lg:py-32 bg-gradient-to-b from-white to-neutral-light relative overflow-hidden">
+        <div class="pattern-dots absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-down">
+                <h2 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-enhanced mb-4">
+                    Bridal Makeup Packages
+                </h2>
+                <p class="font-cormorant text-2xl text-secondary italic">Your Dream Look Awaits</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Silver Package -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl shadow-xl p-10" 
+                     data-aos="flip-left" data-aos-delay="0">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-gray-300 to-gray-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-playfair text-2xl font-bold text-secondary mb-2">Silver Package</h3>
+                        <p class="font-playfair text-5xl font-bold text-primary">₹15,000</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Pre-bridal glow facial</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">HD bridal makeup</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Hairstyling</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Saree draping</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20Silver%20Bridal%20Package" 
+                       class="btn-glow block w-full text-center bg-gradient-to-r from-secondary to-secondary-dark text-white font-semibold py-4 rounded-full shadow-lg hover:shadow-xl transition-all">
+                        Book Consultation
+                    </a>
+                </div>
+                
+                <!-- Gold Package (Recommended) -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl shadow-2xl p-10 relative border-2 border-gradient-to-r from-primary to-secondary transform md:-translate-y-4" 
+                     data-aos="flip-left" data-aos-delay="100">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-primary to-primary-dark text-white text-sm font-bold px-6 py-2 rounded-full shadow-lg">
+                        ⭐ RECOMMENDED
+                    </div>
+                    <div class="text-center mb-8 mt-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                            <i data-lucide="crown" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-playfair text-2xl font-bold text-secondary mb-2">Gold Package</h3>
+                        <p class="font-playfair text-5xl font-bold text-primary">₹22,000</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Everything in Silver</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Trial makeup session</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Family makeup (2 members)</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Complimentary touch-up kit</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20Gold%20Bridal%20Package" 
+                       class="btn-glow block w-full text-center bg-gradient-to-r from-primary to-primary-dark text-white font-semibold py-4 rounded-full shadow-lg hover:shadow-xl transition-all">
+                        Book Consultation
+                    </a>
+                </div>
+                
+                <!-- Platinum Package -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl shadow-xl p-10" 
+                     data-aos="flip-left" data-aos-delay="200">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-secondary to-secondary-dark rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="gem" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="font-playfair text-2xl font-bold text-secondary mb-2">Platinum Package</h3>
+                        <p class="font-playfair text-5xl font-bold text-primary">₹30,000</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Everything in Gold</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Pre-bridal spa session</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Mehendi styling</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Groom grooming</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-6 h-6 text-primary flex-shrink-0"></i>
+                            <span class="font-poppins text-text-secondary">Extended on-site service</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20Platinum%20Bridal%20Package" 
+                       class="btn-glow block w-full text-center bg-gradient-to-r from-secondary to-secondary-dark text-white font-semibold py-4 rounded-full shadow-lg hover:shadow-xl transition-all">
+                        Book Consultation
+                    </a>
+                </div>
+            </div>
+            
+            <!-- EDIT: Update package prices and inclusions -->
+            <!-- EDIT: WhatsApp link for consultation -->
+            
+            <!-- Strong CTA Below Packages -->
+            <div class="text-center mt-16" data-aos="fade-up">
+                <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20a%20free%20bridal%20consultation" 
+                   class="btn-glow inline-flex items-center gap-3 bg-gradient-to-r from-primary to-primary-dark text-secondary-dark font-bold text-lg px-12 py-5 rounded-full shadow-2xl hover:scale-105 transition-transform animate-pulse-custom">
+                    <i data-lucide="calendar-check" class="w-7 h-7"></i>
+                    Book Your Bridal Consultation - Free
+                </a>
+                <p class="font-poppins text-text-secondary mt-4 text-lg">Limited slots available this season</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Decorative Divider -->
+    <div class="decorative-divider"></div>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 md:py-28 lg:py-32 bg-gradient-to-b from-neutral-light to-white relative overflow-hidden">
+        <div class="pattern-dots absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-enhanced mb-6">
+                    Our Work
+                </h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-secondary to-primary mx-auto mb-6 rounded-full"></div>
+                <p class="font-poppins text-lg text-text-secondary max-w-2xl mx-auto">
+                    Browse through our portfolio of stunning bridal looks and transformations
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Gallery Item 1 - Bridal -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="0"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Bridal Makeup Look 1" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 2 - Bridal -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="100"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1595959183082-7b570b7e09e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Bridal Makeup Look 2" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 3 - Hairstyling -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="200"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Hairstyling 1" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 4 - Bridal -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="300"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Bridal Makeup Look 3" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 5 - Makeup Close-up -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="400"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1526045478516-99145907023c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Makeup Close-up 1" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 6 - Salon Interior -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="500"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Salon Interior 1" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 7 - Bridal -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="600"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Bridal Makeup Look 4" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 8 - Hairstyling -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="700"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Hairstyling 2" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 9 - Makeup Close-up -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="800"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Makeup Close-up 2" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 10 - Bridal -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="900"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Bridal Makeup Look 5" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 11 - Bridal -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="1000"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Bridal Makeup Look 6" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+                
+                <!-- Gallery Item 12 - Salon Interior -->
+                <div class="card-enhanced rounded-3xl overflow-hidden cursor-pointer shadow-xl" 
+                     data-aos="fade-up" data-aos-delay="1100"
+                     onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                         alt="Salon Interior 2" 
+                         class="w-full h-72 object-cover transition-all duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Decorative Divider -->
+    <div class="decorative-divider"></div>
+    
+    <!-- Testimonials Section -->
+    <section id="reviews" class="py-20 md:py-28 lg:py-32 bg-gradient-to-b from-white to-neutral-light relative overflow-hidden">
+        <div class="pattern-dots absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-enhanced mb-6">
+                    Client Reviews
+                </h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-secondary to-primary mx-auto mb-6 rounded-full"></div>
+                <p class="font-poppins text-lg text-text-secondary max-w-2xl mx-auto">
+                    What our happy clients say about their experience
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Review Card 1 -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl p-10 shadow-xl border-t-4 border-primary relative" 
+                     data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                    </div>
+                    <p class="font-poppins text-text-secondary italic mb-8 text-lg leading-relaxed">
+                        "Absolutely stunning work! My bridal look was exactly what I dreamed of. The team was professional and made me feel so comfortable on my special day."
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-playfair font-bold text-secondary text-xl">Priya Sharma</h4>
+                            <p class="font-poppins text-sm text-primary font-medium">Bridal Makeup</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="Priya Sharma" 
+                             class="w-20 h-20 rounded-full object-cover shadow-lg border-4 border-primary/20">
+                    </div>
+                </div>
+                
+                <!-- Review Card 2 -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl p-10 shadow-xl border-t-4 border-primary relative" 
+                     data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                    </div>
+                    <p class="font-poppins text-text-secondary italic mb-8 text-lg leading-relaxed">
+                        "The team at Glow Studio is incredibly talented. Loved my party makeup - it lasted all night and looked flawless in every photo!"
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-playfair font-bold text-secondary text-xl">Anjali Verma</h4>
+                            <p class="font-poppins text-sm text-primary font-medium">Party Makeup</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="Anjali Verma" 
+                             class="w-20 h-20 rounded-full object-cover shadow-lg border-4 border-primary/20">
+                    </div>
+                </div>
+                
+                <!-- Review Card 3 -->
+                <div class="card-enhanced glass-card-enhanced rounded-3xl p-10 shadow-xl border-t-4 border-primary relative" 
+                     data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex gap-1 mb-6">
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-primary fill-primary"></i>
+                    </div>
+                    <p class="font-poppins text-text-secondary italic mb-8 text-lg leading-relaxed">
+                        "From trial to final day, everything was perfect. The Platinum package was worth every penny. Highly recommend for brides!"
+                    </p>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h4 class="font-playfair font-bold text-secondary text-xl">Neha Kapoor</h4>
+                            <p class="font-poppins text-sm text-primary font-medium">Bridal Package</p>
+                        </div>
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="Neha Kapoor" 
+                             class="w-20 h-20 rounded-full object-cover shadow-lg border-4 border-primary/20">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- EDIT: Add real customer reviews -->
+            <!-- EDIT: Replace placeholder customer images -->
+        </div>
+    </section>
+    
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="absolute top-4 right-4 text-white text-4xl hover:text-primary transition" 
+                aria-label="Close lightbox">
+            ×
+        </button>
+        <img id="lightbox-img" src="" alt="Gallery Image" class="rounded-3xl">
+    </div>
+    
+    <!-- Decorative Divider -->
+    <div class="decorative-divider"></div>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 md:py-28 lg:py-32 bg-gradient-to-b from-neutral-light to-white relative overflow-hidden">
+        <div class="pattern-dots absolute inset-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold text-gradient-enhanced mb-6">
+                    Get In Touch
+                </h2>
+                <div class="w-32 h-1 bg-gradient-to-r from-primary via-secondary to-primary mx-auto mb-6 rounded-full"></div>
+                <p class="font-poppins text-lg text-text-secondary max-w-2xl mx-auto">
+                    Visit us or book your appointment today
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div data-aos="fade-right">
+                    <div class="space-y-8">
+                        <!-- Phone -->
+                        <a href="tel:+919876543210" 
+                           class="card-enhanced flex items-center gap-6 group">
+                            <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                                <i data-lucide="phone" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-poppins text-sm text-text-secondary">Call Us</p>
+                                <!-- EDIT: Update phone number everywhere -->
+                                <p class="font-playfair text-2xl font-semibold text-secondary">+91 98765 43210</p>
+                            </div>
+                        </a>
+                        
+                        <!-- Address -->
+                        <div class="card-enhanced flex items-center gap-6 group">
+                            <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                                <i data-lucide="map-pin" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-poppins text-sm text-text-secondary">Visit Us</p>
+                                <!-- EDIT: Update address -->
+                                <p class="font-playfair text-xl font-semibold text-secondary">
+                                    Shop 12, Beauty Plaza<br>
+                                    MG Road, Indore, MP 452001
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- WhatsApp -->
+                        <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20a%20service%20at%20Glow%20Studio%20Salon" 
+                           class="card-enhanced flex items-center gap-6 group">
+                            <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-8 h-8 text-white">
+                                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-poppins text-sm text-text-secondary">WhatsApp</p>
+                                <p class="font-playfair text-xl font-semibold text-secondary">Message Us</p>
+                            </div>
+                        </a>
+                        
+                        <!-- Business Hours -->
+                        <div class="card-enhanced flex items-center gap-6 group">
+                            <div class="w-16 h-16 bg-gradient-to-br from-primary to-primary-dark rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform shadow-lg">
+                                <i data-lucide="clock" class="w-8 h-8 text-white"></i>
+                            </div>
+                            <div>
+                                <p class="font-poppins text-sm text-text-secondary">Business Hours</p>
+                                <p class="font-playfair text-xl font-semibold text-secondary">
+                                    Mon-Sat: 10 AM - 8 PM<br>
+                                    Sunday: 11 AM - 6 PM
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Google Maps -->
+                <div data-aos="fade-left">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-3xl opacity-20 blur-xl"></div>
+                        <!-- EDIT: Update Google Maps embed code -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.123456789!2d75.8577!3d22.7196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQzJzEwLjYiTiA3NcKwNTEnMjcuOCJF!5e0!3m2!1sen!2sin!4v1234567890"
+                            width="100%" 
+                            height="450" 
+                            style="border:0; border-radius: 24px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Glow Studio Salon Location"
+                            class="relative shadow-2xl">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Decorative Divider -->
+    <div class="decorative-divider"></div>
+    
+    <!-- Footer -->
+    <footer class="footer-enhanced text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-12 mb-16">
+                <!-- Column 1 - Branding -->
+                <div>
+                    <h3 class="font-playfair text-3xl font-bold text-primary mb-4">Glow Studio Salon</h3>
+                    <p class="font-cormorant text-xl italic text-white/90 mb-6">Where Beauty Meets Elegance</p>
+                    <!-- EDIT: Add social media links -->
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110 shadow-lg" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-6 h-6 text-primary"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center hover:bg-primary transition-all hover:scale-110 shadow-lg" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-6 h-6 text-primary"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Column 2 - Quick Links -->
+                <div>
+                    <h4 class="font-playfair text-2xl font-bold text-primary mb-6">Quick Links</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#services" class="font-poppins text-lg text-white/90 hover:text-primary transition-all hover:translate-x-2">Services</a></li>
+                        <li><a href="#bridal" class="font-poppins text-lg text-white/90 hover:text-primary transition-all hover:translate-x-2">Bridal Packages</a></li>
+                        <li><a href="#gallery" class="font-poppins text-lg text-white/90 hover:text-primary transition-all hover:translate-x-2">Gallery</a></li>
+                        <li><a href="#reviews" class="font-poppins text-lg text-white/90 hover:text-primary transition-all hover:translate-x-2">Reviews</a></li>
+                        <li><a href="#contact" class="font-poppins text-lg text-white/90 hover:text-primary transition-all hover:translate-x-2">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Column 3 - Contact Summary -->
+                <div>
+                    <h4 class="font-playfair text-2xl font-bold text-primary mb-6">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4">
+                            <i data-lucide="phone" class="w-6 h-6 text-primary"></i>
+                            <a href="tel:+919876543210" class="font-poppins text-lg text-white/90 hover:text-primary transition">+91 98765 43210</a>
+                        </li>
+                        <li class="flex items-center gap-4">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-primary"></i>
+                            <span class="font-poppins text-lg text-white/90">Shop 12, Beauty Plaza, MG Road</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="border-t border-white/20 pt-8 text-center">
+                <!-- EDIT: Update year in copyright -->
+                <p class="font-poppins text-white/70 text-lg">© 2024 Glow Studio Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Floating WhatsApp Button -->
+    <!-- EDIT: WhatsApp number here -->
+    <!-- EDIT: Pre-filled message text -->
+    <a href="https://wa.me/919876543210?text=Hi,%20I%20want%20to%20book%20a%20service%20at%20Glow%20Studio%20Salon" 
+       class="fixed bottom-24 right-6 md:bottom-24 md:right-6 w-14 h-14 md:w-16 md:h-16 bg-gradient-to-br from-[#25D366] to-[#128C7E] rounded-full flex items-center justify-center shadow-2xl z-[9999] animate-float hover:scale-110 transition-transform"
+       aria-label="Chat on WhatsApp"
+       style="animation: float 3s ease-in-out infinite;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-7 h-7 md:w-8 md:h-8 text-white">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+    </a>
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+        
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Smooth Scroll Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Hide header on scroll
+        let lastScroll = 0;
+        const header = document.getElementById('header');
+        
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+            
+            if (currentScroll > 50) {
+                header.style.opacity = '0';
+                header.style.pointerEvents = 'none';
+            } else {
+                header.style.opacity = '1';
+                header.style.pointerEvents = 'auto';
+            }
+            
+            lastScroll = currentScroll;
+        });
+        
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Lightbox Functions
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close lightbox on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
